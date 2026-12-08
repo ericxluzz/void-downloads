@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOID · Soluções Paranormais</title>
+<meta name="description" content="Terror cooperativo para até 3 jogadores. Entre na casa, ache a Bia e termine o ritual.">
+<meta name="theme-color" content="#060607">
+<!-- escondida dos buscadores até resolver as licenças (docs/LICENCAS.md): depois, apagar a linha de baixo -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VOID · Soluções Paranormais">
+<meta property="og:description" content="Terror cooperativo para até 3 jogadores. Entre na casa, ache a Bia e termine o ritual.">
+<!-- endereço completo: sem ele a miniatura não aparece no WhatsApp e no Discord -->
+<meta property="og:image" content="https://ericxluzz.github.io/void-downloads/assets/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(fontes/Anton-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Oswald;src:url(fontes/Oswald-Medium.ttf) format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:Oswald;src:url(fontes/Oswald-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fontes/Inter-Regular.ttf) format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:Inter;src:url(fontes/Inter-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fontes/IBMPlexMono-Regular.ttf) format("truetype");font-display:swap}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#060607}
+body{margin:0;background:#060607;color:#ECE8E1;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:#E5383B;text-decoration:none}
+::selection{background:#C1121F;color:#fff}
+:focus-visible{outline:2px solid #ECE8E1;outline-offset:4px}
+[hidden]{display:none !important}
+section[id]{scroll-margin-top:72px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+.grain{position:fixed;inset:-10%;z-index:90;pointer-events:none;opacity:.07;animation:grain .8s steps(4) infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* menu */
+header{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .3s}
+header.rolou{background:rgba(6,6,7,.94)}
+nav{max-width:1360px;margin:0 auto;height:72px;padding:0 clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.marca{font-family:Anton,sans-serif;font-size:28px;letter-spacing:.04em;color:#ECE8E1}
+.links{display:flex;align-items:center;gap:clamp(16px,3vw,32px);font:500 14px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.links a{color:#ECE8E1;padding:10px 0}
+.links a:hover{color:#E5383B}
+.links a.baixar{background:#C1121F;color:#fff;padding:10px 18px}
+.links a.baixar:hover{background:#E5383B}
+
+/* capa */
+.capa{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.capa>img{position:absolute;top:0;left:clamp(0px,24vw,460px);width:100%;height:100%;object-fit:cover;object-position:55% 45%;filter:contrast(1.25) brightness(1.3);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.capa>img.clarao{filter:contrast(1.4) brightness(3) grayscale(.4);opacity:0;animation:lightning 9s infinite 1.5s}
+.camada{position:absolute;inset:0;pointer-events:none}
+.ceu{background:radial-gradient(ellipse at 75% 0%,rgba(210,225,255,.55),rgba(210,225,255,.08) 60%);opacity:0;mix-blend-mode:screen;animation:lightning 9s infinite 1.5s}
+.chuva{overflow:hidden}
+.chuva span{position:absolute;top:0;width:1px;background:linear-gradient(180deg,rgba(236,232,225,0),rgba(236,232,225,.28));animation:rainfall linear infinite}
+.leitura{background:linear-gradient(180deg,rgba(6,6,7,.6) 0%,rgba(6,6,7,0) 18%,rgba(6,6,7,0) 60%,#060607 100%),linear-gradient(90deg,rgba(6,6,7,.9) 0%,rgba(6,6,7,.5) 35%,rgba(6,6,7,0) 55%)}
+.capa-texto{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:140px clamp(20px,4vw,48px) clamp(72px,10vh,120px)}
+.coluna{display:flex;flex-direction:column;gap:32px;max-width:600px}
+.caso{font-size:13px;letter-spacing:.2em;color:#E5383B}
+h1{margin:0;font:400 clamp(120px,15vw,220px)/.85 Anton,sans-serif;letter-spacing:.02em;animation:flicker 8.2s infinite 2s}
+.sub{margin-top:14px;padding-left:3px;font:400 clamp(15px,1.4vw,19px) Oswald,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#C9C3B9}
+.frase{margin:0;max-width:480px;font-size:clamp(18px,1.5vw,21px);line-height:1.55;text-wrap:pretty}
+.botoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;white-space:nowrap;flex:none;border:0;cursor:pointer;background:#C1121F;color:#fff;font:600 18px Oswald,sans-serif;letter-spacing:.14em;padding:0 36px;transition:background .2s,box-shadow .2s}
+.botao:hover{background:#E5383B}
+.capa .botao.principal:hover{box-shadow:0 0 40px rgba(229,56,59,.4)}
+.botao.copiar{font-size:17px;letter-spacing:.1em;padding:0 28px}
+.botao.ver{background:transparent;border:1px solid rgba(236,232,225,.5);color:#ECE8E1;font-weight:500;font-size:16px;padding:0 26px}
+.botao.ver:hover{border-color:#ECE8E1;background:rgba(236,232,225,.08)}
+.botao.ver i{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.aviso-botao{font:14px "IBM Plex Mono",monospace;color:#FF5A5F;animation:fadeIn .3s ease}
+.aviso-botao.neutro{color:#C9C3B9}
+.coluna>.aviso-botao{margin-top:-16px}
+.meta{font-size:13px;line-height:1.7;color:#A8A29A}
+.rolar{position:absolute;left:50%;bottom:24px;width:1px;height:44px;background:linear-gradient(#ECE8E1,transparent);animation:nudge 2.4s ease-in-out infinite}
+
+/* instalar */
+.bloco{padding:clamp(96px,11vw,150px) clamp(20px,4vw,48px)}
+.miolo{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,72px)}
+.cabeca{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+h2{margin:0;font:500 clamp(36px,4.4vw,60px)/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.cabeca p{margin:0;font-size:14px;line-height:1.7;color:#A8A29A}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,4vw,48px)}
+li{display:flex;flex-direction:column;gap:14px;border-top:1px solid #2A2826;padding-top:24px}
+li>span{font-size:14px;color:#E5383B}
+li p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.7}
+li p.nota{font-size:15px;line-height:1.6;color:#A8A29A}
+strong{font-weight:600}
+.requisitos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px;background:#0E0E10;border:1px solid #1F1D1B;padding:clamp(24px,3vw,36px)}
+dl{margin:0;display:flex;flex-wrap:wrap;gap:18px 40px}
+dt{font-size:12px;letter-spacing:.12em;color:#8A847B;margin-bottom:6px}
+dd{margin:0;font-size:16px}
+.baixar-de-novo{display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:100%}
+
+/* gameplay */
+.video-bloco{padding-top:0}
+.video-bloco .miolo{gap:32px}
+.tela{position:relative;aspect-ratio:16/9;overflow:hidden;box-shadow:0 0 0 1px #1F1D1B}
+.tela img,.tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tela img{filter:contrast(1.1)}
+.vinheta{background:radial-gradient(ellipse at center,rgba(6,6,7,.1) 30%,rgba(6,6,7,.8) 100%)}
+.tocar{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#ECE8E1}
+.tocar:hover{color:#E5383B}
+.tocar span{width:clamp(72px,8vw,100px);height:clamp(72px,8vw,100px);border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(6,6,7,.5)}
+.tocar i{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.em-breve{position:absolute;left:0;right:0;bottom:clamp(14px,3vw,32px);text-align:center;font-size:14px;letter-spacing:.2em;color:#C9C3B9}
+
+/* rodapé */
+footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4vw,48px) 44px}
+.pe{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.conteudo{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-start;border:1px solid rgba(229,56,59,.45);padding:clamp(22px,3vw,32px)}
+.rotulo{font:500 14px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E5383B;padding-top:3px}
+.conteudo p{margin:0;flex:1;min-width:min(100%,320px);font-size:clamp(16px,1.2vw,18px);line-height:1.7;text-wrap:pretty}
+.assinatura{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+.grande{font:400 clamp(72px,9vw,120px)/.85 Anton,sans-serif;letter-spacing:.02em}
+.assinatura .rotulo{color:#A8A29A;padding:10px 0}
+.fim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid #1F1D1B;padding-top:22px;font-size:13px;line-height:1.6;color:#8A847B}
+
+@media (max-width:599px){
+  /* em tela em pé a mãe fica em cima e o texto embaixo, sem um cobrir o outro */
+  .capa>img{left:0;height:52svh;object-position:51% 50%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .leitura{background:linear-gradient(180deg,rgba(6,6,7,.6) 0%,rgba(6,6,7,0) 15%,rgba(6,6,7,0) 80%,#060607 100%)}
+  .capa-texto{padding-top:44svh;padding-bottom:80px}
+  .coluna{gap:24px}
+  h1{font-size:104px}
+  .coluna .botao,.baixar-de-novo,.baixar-de-novo .botao{width:100%}
+  .botao.principal{padding:0 20px;font-size:17px}
+  .botao.copiar{white-space:normal;text-align:center;padding:8px 20px}
+}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes flicker{0%,90%,100%{opacity:1}91%{opacity:.35}92%{opacity:1}94%{opacity:.6}95%{opacity:1}}
+@keyframes rainfall{from{transform:translateY(-20vh) rotate(10deg)}to{transform:translateY(120vh) rotate(10deg)}}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@keyframes lightning{0%,84%,100%{opacity:0}85%{opacity:.85}86%{opacity:.1}87.5%{opacity:1}89%{opacity:.35}92%{opacity:.6}97%{opacity:0}}
+@keyframes nudge{0%,100%{transform:translateX(-50%) translateY(0);opacity:.4}50%{transform:translateX(-50%) translateY(8px);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+  .chuva{display:none}
+  .rolar{transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <nav aria-label="Principal">
+    <a class="marca" href="#topo">VOID</a>
+    <div class="links">
+      <a href="#gameplay">Gameplay</a>
+      <a class="baixar" href="#baixar">Baixar</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="capa" id="topo">
+  <img src="assets/2-mae-na-cadeira.webp" alt="A mãe, de vestido branco rasgado, sentada numa cadeira de balanço numa sala escura.">
+  <img class="clarao" src="assets/2-mae-na-cadeira.webp" alt="" aria-hidden="true">
+  <div class="camada ceu" aria-hidden="true"></div>
+  <div class="camada chuva" aria-hidden="true"></div>
+  <div class="camada leitura" aria-hidden="true"></div>
+
+  <div class="capa-texto">
+    <div class="coluna">
+      <div class="caso mono">CASO #0137 · 02:47</div>
+      <div>
+        <h1>VOID</h1>
+        <div class="sub">Soluções Paranormais</div>
+      </div>
+      <p class="frase">Uma menina está escondida numa casa. A mãe dela não é mais a mãe dela.</p>
+      <div class="botoes">
+        <a class="botao principal so-windows" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR PARA WINDOWS</a>
+        <button type="button" class="botao copiar fora-do-windows" hidden>COPIAR LINK PARA ABRIR NO PC</button>
+        <a class="botao ver" href="#gameplay"><i></i>VER GAMEPLAY</a>
+      </div>
+      <div class="aviso-botao comecou" role="status" hidden>O download começou. Abra o arquivo para instalar.</div>
+      <div class="aviso-botao neutro fora-do-windows motivo" role="status" hidden></div>
+      <div class="meta mono">Grátis · versão de teste · 1 a 3 jogadores pela internet · v0.1.0</div>
+    </div>
+  </div>
+  <a class="rolar" href="#baixar" aria-label="Rolar para baixo"></a>
+</section>
+
+<section class="bloco" id="baixar">
+  <div class="miolo">
+    <div class="cabeca">
+      <h2>Instale em 3 passos</h2>
+      <p class="mono">Não precisa de senha de administrador.<br>Nunca desligue o antivírus.</p>
+    </div>
+    <ol>
+      <li>
+        <span class="mono">01</span>
+        <p>Baixe e abra o <span class="mono">VOID-Launcher.exe</span>.</p>
+      </li>
+      <li>
+        <span class="mono">02</span>
+        <p>Se aparecer “O Windows protegeu o computador”, clique em <strong>Mais informações</strong> e em <strong>Executar assim mesmo</strong>.</p>
+        <p class="nota">Isso acontece porque o jogo ainda não tem assinatura digital.</p>
+      </li>
+      <li>
+        <span class="mono">03</span>
+        <p>O launcher baixa o jogo, cria o atalho e cuida das atualizações.</p>
+      </li>
+    </ol>
+    <div class="requisitos">
+      <dl>
+        <div><dt class="mono">SISTEMA</dt><dd>Windows 10 ou 11, 64 bits</dd></div>
+        <div><dt class="mono">PLACA DE VÍDEO</dt><dd>Dedicada (recomendado)</dd></div>
+        <div><dt class="mono">INTERNET</dt><dd>Obrigatória</dd></div>
+      </dl>
+      <div class="baixar-de-novo">
+        <a class="botao principal so-windows" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR PARA WINDOWS</a>
+        <button type="button" class="botao copiar fora-do-windows" hidden>COPIAR LINK PARA ABRIR NO PC</button>
+        <div class="aviso-botao comecou" role="status" hidden>O download começou. Abra o arquivo para instalar.</div>
+        <div class="aviso-botao neutro fora-do-windows motivo" role="status" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco video-bloco" id="gameplay">
+  <div class="miolo">
+    <h2>Gameplay</h2>
+    <!-- quando o vídeo existir, preencher data-video com o caminho (ex.: assets/gameplay.mp4) -->
+    <div class="tela" data-video="">
+      <img src="assets/3-corredor.webp" alt="Um corredor escuro da casa, iluminado pela lanterna." loading="lazy">
+      <div class="camada vinheta"></div>
+      <div class="em-breve mono">VÍDEO EM BREVE</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="pe">
+    <div class="conteudo">
+      <span class="rotulo">Aviso de conteúdo</span>
+      <p>Terror com sustos, gritos, perseguição, luzes piscando, criança em perigo, luto, possessão e temas religiosos. Há uma opção para reduzir os clarões.</p>
+    </div>
+    <div class="assinatura">
+      <span class="grande">VOID</span>
+      <span class="rotulo">Discord em breve</span>
+    </div>
+    <div class="fim mono">
+      <span>Esta página não pede cadastro nem coleta dados.</span>
+      <span>v0.1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var topo = document.querySelector('header');
+  function rolou() { topo.classList.toggle('rolou', scrollY > 40); }
+  addEventListener('scroll', rolou, { passive: true });
+  rolou();
+
+  // chuva
+  var chuva = document.querySelector('.chuva');
+  for (var i = 0; i < 90; i++) {
+    var gota = document.createElement('span');
+    gota.style.cssText = 'left:' + (Math.random() * 110 - 5) + '%;height:' + (40 + Math.random() * 50) + 'px;opacity:' + (0.25 + Math.random() * 0.5) +
+      ';animation-duration:' + (0.5 + Math.random() * 0.45) + 's;animation-delay:' + (-Math.random() * 2) + 's';
+    chuva.appendChild(gota);
+  }
+
+  // quem está visitando
+  var ua = navigator.userAgent;
+  function aparelho() {
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'celular';
+    if (/Macintosh|Mac OS/i.test(ua)) return 'mac';
+    if (/Linux|CrOS/i.test(ua)) return 'linux';
+    return innerWidth < 600 ? 'celular' : 'windows';
+  }
+  function mostrar() {
+    var d = aparelho(), win = d === 'windows';
+    document.querySelectorAll('.so-windows').forEach(function (e) { e.hidden = !win; });
+    document.querySelectorAll('.fora-do-windows').forEach(function (e) { e.hidden = win; });
+    document.querySelectorAll('.motivo').forEach(function (e) { e.textContent = d === 'celular' ? 'O VOID roda no Windows.' : 'Só para Windows por enquanto.'; });
+  }
+  addEventListener('resize', mostrar);
+  mostrar();
+
+  document.querySelectorAll('a.so-windows').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.querySelectorAll('.comecou').forEach(function (e) { e.hidden = false; });
+    });
+  });
+
+  var botoes = document.querySelectorAll('.copiar');
+  function rotulo(texto) { botoes.forEach(function (b) { b.textContent = texto; }); }
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      var copia = navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject();
+      copia.then(function () {
+        rotulo('LINK COPIADO ✓');
+        setTimeout(function () { rotulo('COPIAR LINK PARA ABRIR NO PC'); }, 2600);
+      }, function () { prompt('Copie o endereço:', url); });
+    });
+  });
+
+  // vídeo: só ganha botão de tocar quando existir
+  var tela = document.querySelector('.tela');
+  var video = tela.getAttribute('data-video');
+  if (video) {
+    tela.querySelector('.em-breve').remove();
+    var tocar = document.createElement('button');
+    tocar.type = 'button';
+    tocar.className = 'tocar';
+    tocar.setAttribute('aria-label', 'Tocar o vídeo de gameplay');
+    tocar.innerHTML = '<span><i></i></span>';
+    tocar.addEventListener('click', function () {
+      var v = document.createElement('video');
+      v.src = video; v.controls = true; v.autoplay = true; v.playsInline = true;
+      tela.replaceChildren(v);
+    });
+    tela.appendChild(tocar);
+  }
+})();
+</script>
+</body>
+</html>
