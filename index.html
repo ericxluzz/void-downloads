@@ -66,6 +66,8 @@ h1 img{display:block;width:clamp(300px,35vw,520px);max-width:100%}
 .botao{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;white-space:nowrap;flex:none;border:0;cursor:pointer;background:#C1121F;color:#fff;font:600 18px Oswald,sans-serif;letter-spacing:.14em;padding:0 36px;transition:background .2s,box-shadow .2s}
 .botao:hover{background:#E5383B}
 .capa .botao.principal:hover{box-shadow:0 0 40px rgba(229,56,59,.4)}
+.botao.principal.secundario,.capa .botao.principal.secundario:hover{background:transparent;border:1px solid rgba(236,232,225,.5);color:#ECE8E1;box-shadow:none}
+.capa .botao.principal.secundario:hover{border-color:#ECE8E1;background:rgba(236,232,225,.08)}
 .botao.copiar{font-size:17px;letter-spacing:.1em;padding:0 28px}
 .botao.ver{background:transparent;border:1px solid rgba(236,232,225,.5);color:#ECE8E1;font-weight:500;font-size:16px;padding:0 26px}
 .botao.ver:hover{border-color:#ECE8E1;background:rgba(236,232,225,.08)}
@@ -88,6 +90,10 @@ li>span{font-size:14px;color:#E5383B}
 li p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.7}
 li p.nota{font-size:15px;line-height:1.6;color:#A8A29A}
 strong{font-weight:600}
+.linux{display:flex;flex-direction:column;gap:clamp(32px,4vw,48px);border-top:1px solid #2A2826;padding-top:clamp(48px,6vw,72px);scroll-margin-top:96px}
+h3{margin:0;font:500 clamp(28px,3vw,40px)/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+li{min-width:0}
+pre{margin:0;padding:16px 18px;overflow-x:auto;background:#0E0E10;border:1px solid #1F1D1B;font-size:14px;line-height:1.8;color:#ECE8E1}
 .requisitos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px;background:#0E0E10;border:1px solid #1F1D1B;padding:clamp(24px,3vw,36px)}
 dl{margin:0;display:flex;flex-wrap:wrap;gap:18px 40px}
 dt{font-size:12px;letter-spacing:.12em;color:#8A847B;margin-bottom:6px}
@@ -127,7 +133,7 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
   h1 img{width:270px}
   .coluna .botao,.baixar-de-novo,.baixar-de-novo .botao{width:100%}
   .botao.principal{padding:0 20px;font-size:17px}
-  .botao.copiar{white-space:normal;text-align:center;padding:8px 20px}
+  .botao.copiar,.baixar-de-novo .botao{white-space:normal;text-align:center;padding:8px 20px}
 }
 
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -174,12 +180,14 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
       </div>
       <p class="frase">Uma menina está escondida numa casa. A mãe dela não é mais a mãe dela.</p>
       <div class="botoes">
-        <a class="botao principal so-windows" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR PARA WINDOWS</a>
-        <button type="button" class="botao copiar fora-do-windows" hidden>COPIAR LINK PARA ABRIR NO PC</button>
+        <a class="botao principal no-pc baixa-win" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR PARA WINDOWS</a>
+        <a class="botao principal secundario no-pc baixa-linux" href="https://github.com/ericxluzz/void-downloads/releases/download/v0.5.2-linux/VOID-0.5.2-linux.tar.gz">BAIXAR PARA LINUX</a>
+        <button type="button" class="botao copiar sem-versao" hidden>COPIAR LINK PARA ABRIR NO PC</button>
         <a class="botao ver" href="#gameplay"><i></i>VER GAMEPLAY</a>
       </div>
       <div class="aviso-botao comecou" role="status" hidden>O download começou. Abra o arquivo para instalar.</div>
-      <div class="aviso-botao neutro fora-do-windows motivo" role="status" hidden></div>
+      <div class="aviso-botao comecou-linux" role="status" hidden>O download começou. Os passos para rodar estão <a href="#linux">logo abaixo</a>.</div>
+      <div class="aviso-botao neutro sem-versao motivo" role="status" hidden></div>
       <div class="meta mono">Grátis · versão de teste · 1 a 4 jogadores pela internet · v0.5.2</div>
     </div>
   </div>
@@ -214,10 +222,49 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
         <div><dt class="mono">INTERNET</dt><dd>Obrigatória</dd></div>
       </dl>
       <div class="baixar-de-novo">
-        <a class="botao principal so-windows" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR PARA WINDOWS</a>
-        <button type="button" class="botao copiar fora-do-windows" hidden>COPIAR LINK PARA ABRIR NO PC</button>
+        <a class="botao principal no-pc baixa-win" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR PARA WINDOWS</a>
+        <a class="botao ver so-linux" href="#linux" hidden>VER OS PASSOS DO LINUX</a>
+        <button type="button" class="botao copiar sem-versao" hidden>COPIAR LINK PARA ABRIR NO PC</button>
         <div class="aviso-botao comecou" role="status" hidden>O download começou. Abra o arquivo para instalar.</div>
-        <div class="aviso-botao neutro fora-do-windows motivo" role="status" hidden></div>
+        <div class="aviso-botao neutro sem-versao motivo" role="status" hidden></div>
+      </div>
+    </div>
+
+    <div class="linux" id="linux">
+      <div class="cabeca">
+        <h3>No Linux</h3>
+        <p class="mono">Sem launcher: para atualizar, baixe de novo.<br>Ainda não conferido num PC com Linux.</p>
+      </div>
+      <ol>
+        <li>
+          <span class="mono">01</span>
+          <p>Baixe o <span class="mono">VOID-0.5.2-linux.tar.gz</span>.</p>
+        </li>
+        <li>
+          <span class="mono">02</span>
+          <p>No terminal, na pasta do download:</p>
+          <pre class="mono">tar -xzf VOID-0.5.2-linux.tar.gz
+cd VOID-0.5.2-linux
+chmod +x VOID.x86_64
+./VOID.x86_64</pre>
+        </li>
+        <li>
+          <span class="mono">03</span>
+          <p>Para jogar junto, todos na sala precisam da mesma versão.</p>
+          <p class="nota">Esta é a 0.5.2.</p>
+        </li>
+      </ol>
+      <div class="requisitos">
+        <dl>
+          <div><dt class="mono">SISTEMA</dt><dd>Linux 64 bits (x86_64)</dd></div>
+          <div><dt class="mono">PLACA DE VÍDEO</dt><dd>Com driver Vulkan</dd></div>
+          <div><dt class="mono">INTERNET</dt><dd>Obrigatória</dd></div>
+          <div><dt class="mono">DOWNLOAD</dt><dd>568 MB</dd></div>
+        </dl>
+        <div class="baixar-de-novo">
+          <a class="botao principal no-pc baixa-linux" href="https://github.com/ericxluzz/void-downloads/releases/download/v0.5.2-linux/VOID-0.5.2-linux.tar.gz">BAIXAR PARA LINUX</a>
+          <div class="aviso-botao comecou-linux" role="status" hidden>O download começou. Siga os passos acima.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -274,23 +321,33 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
   function aparelho() {
     if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'celular';
     if (/Macintosh|Mac OS/i.test(ua)) return 'mac';
-    if (/Linux|CrOS/i.test(ua)) return 'linux';
+    if (/CrOS/i.test(ua)) return 'outro';
+    if (/Linux/i.test(ua)) return 'linux';
     return innerWidth < 600 ? 'celular' : 'windows';
   }
   function mostrar() {
-    var d = aparelho(), win = d === 'windows';
-    document.querySelectorAll('.so-windows').forEach(function (e) { e.hidden = !win; });
-    document.querySelectorAll('.fora-do-windows').forEach(function (e) { e.hidden = win; });
-    document.querySelectorAll('.motivo').forEach(function (e) { e.textContent = d === 'celular' ? 'O VOID roda no Windows.' : 'Só para Windows por enquanto.'; });
+    var d = aparelho(), win = d === 'windows', lin = d === 'linux';
+    function ver(seletor, sim) { document.querySelectorAll(seletor).forEach(function (e) { e.hidden = !sim; }); }
+    ver('.so-linux', lin);
+    ver('.no-pc', win || lin);
+    ver('.sem-versao', !win && !lin);
+    // os dois ficam sempre na capa; o do sistema de quem visita fica em vermelho
+    document.querySelectorAll('.capa a.baixa-win').forEach(function (e) { e.classList.toggle('secundario', lin); });
+    document.querySelectorAll('.capa a.baixa-linux').forEach(function (e) { e.classList.toggle('secundario', !lin); });
+    document.querySelectorAll('.motivo').forEach(function (e) { e.textContent = d === 'celular' ? 'O VOID roda no computador, com Windows ou Linux.' : 'Por enquanto, só para Windows e Linux.'; });
   }
   addEventListener('resize', mostrar);
   mostrar();
 
-  document.querySelectorAll('a.so-windows').forEach(function (a) {
-    a.addEventListener('click', function () {
-      document.querySelectorAll('.comecou').forEach(function (e) { e.hidden = false; });
+  function avisar(links, aviso) {
+    document.querySelectorAll(links).forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.querySelectorAll(aviso).forEach(function (e) { e.hidden = false; });
+      });
     });
-  });
+  }
+  avisar('a.baixa-win', '.comecou');
+  avisar('a.baixa-linux', '.comecou-linux');
 
   var botoes = document.querySelectorAll('.copiar');
   function rotulo(texto) { botoes.forEach(function (b) { b.textContent = texto; }); }
