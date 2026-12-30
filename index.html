@@ -3,161 +3,299 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VOID · Soluções Paranormais</title>
-<meta name="description" content="Terror cooperativo para até 4 jogadores. Entre na casa, ache a Bia e termine o ritual.">
-<meta name="theme-color" content="#060607">
+<title>VOID · Ela ainda está na casa</title>
+<meta name="description" content="Terror cooperativo para 1 a 4 jogadores. Entre na casa, ache a Bia e termine o ritual antes que a mãe ache você. Grátis para Windows e Linux.">
+<meta name="theme-color" content="#050505">
 <!-- escondida dos buscadores até resolver as licenças (docs/LICENCAS.md): depois, apagar a linha de baixo -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="VOID · Soluções Paranormais">
-<meta property="og:description" content="Terror cooperativo para até 4 jogadores. Entre na casa, ache a Bia e termine o ritual.">
+<meta property="og:title" content="VOID · Ela ainda está na casa">
+<meta property="og:description" content="Terror cooperativo para 1 a 4 jogadores. Grátis para Windows e Linux.">
 <!-- endereço completo: sem ele a miniatura não aparece no WhatsApp e no Discord -->
 <meta property="og:image" content="https://ericxluzz.github.io/void-downloads/assets/compartilhar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-<link rel="preload" href="assets/logo.svg" as="image" type="image/svg+xml">
+<link rel="preload" href="assets/capa-mae.webp" as="image" media="(min-width:700px)">
+<link rel="preload" href="assets/capa-mae-celular.webp" as="image" media="(max-width:699px)">
 <style>
 @font-face{font-family:Oswald;src:url(fontes/Oswald-Medium.ttf) format("truetype");font-weight:400 500;font-display:swap}
 @font-face{font-family:Oswald;src:url(fontes/Oswald-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:Inter;src:url(fontes/Inter-Regular.ttf) format("truetype");font-weight:400 500;font-display:swap}
 @font-face{font-family:Inter;src:url(fontes/Inter-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fontes/IBMPlexMono-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Special Elite";src:url(fontes/SpecialElite-Regular.ttf) format("truetype");font-display:swap}
 
+:root{--preto:#050505;--sangue:#B00D17;--vermelho:#E5383B;--osso:#ECE8E1;--cinza:#A8A29A;--papel:#D9D0BE;--tinta:#1B1714}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:#060607}
-body{margin:0;background:#060607;color:#ECE8E1;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:#E5383B;text-decoration:none}
-::selection{background:#C1121F;color:#fff}
-:focus-visible{outline:2px solid #ECE8E1;outline-offset:4px}
+html{scroll-behavior:smooth;background:var(--preto)}
+body{margin:0;background:var(--preto);color:var(--osso);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--vermelho);text-decoration:none}
+::selection{background:var(--sangue);color:#fff}
+:focus-visible{outline:2px solid var(--osso);outline-offset:4px}
 [hidden]{display:none !important}
 section[id]{scroll-margin-top:72px}
+img{max-width:100%}
 .mono{font-family:"IBM Plex Mono",monospace}
+.maquina{font-family:"Special Elite","IBM Plex Mono",monospace}
 
-.grain{position:fixed;inset:-10%;z-index:90;pointer-events:none;opacity:.07;animation:grain .8s steps(4) infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* granulado e vinheta que ficam por cima de tudo */
+.grao{position:fixed;inset:-10%;z-index:90;pointer-events:none;opacity:.08;animation:grao .7s steps(4) infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vinheta-tela{position:fixed;inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
 
 /* menu */
 header{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .3s}
-header.rolou{background:rgba(6,6,7,.94)}
-nav{max-width:1360px;margin:0 auto;height:72px;padding:0 clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px}
-.marca img{display:block;height:38px}
-.links{display:flex;align-items:center;gap:clamp(16px,3vw,32px);font:500 14px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.links a{color:#ECE8E1;padding:10px 0}
-.links a:hover{color:#E5383B}
-.links a.baixar{background:#C1121F;color:#fff;padding:10px 18px}
-.links a.baixar:hover{background:#E5383B}
+header.rolou{background:rgba(5,5,5,.92);backdrop-filter:blur(6px)}
+nav{max-width:1360px;margin:0 auto;height:72px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca img{display:block;height:34px}
+.links{display:flex;align-items:center;gap:clamp(12px,2.6vw,30px);font:500 14px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.links a{color:var(--osso);padding:10px 0}
+.links a:hover{color:var(--vermelho)}
+.links a.baixar{background:var(--sangue);color:#fff;padding:10px 18px}
+.links a.baixar:hover{background:var(--vermelho)}
+.som{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(236,232,225,.35);color:var(--osso);font:500 12px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+.som:hover{border-color:var(--osso)}
+.som i{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.som i b{width:2px;height:4px;background:currentColor}
+.som.ligado{color:var(--vermelho);border-color:var(--vermelho)}
+.som.ligado i b{animation:barra .9s ease-in-out infinite}
+.som.ligado i b:nth-child(2){animation-delay:.2s}.som.ligado i b:nth-child(3){animation-delay:.4s}
 
-/* capa */
-.capa{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-.capa>img{position:absolute;top:0;left:clamp(0px,24vw,460px);width:100%;height:100%;object-fit:cover;object-position:55% 45%;filter:contrast(1.25) brightness(1.3);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
-.capa>img.clarao{filter:contrast(1.4) brightness(3) grayscale(.4);opacity:0;animation:lightning 9s infinite 1.5s}
-.camada{position:absolute;inset:0;pointer-events:none}
-.ceu{background:radial-gradient(ellipse at 75% 0%,rgba(210,225,255,.55),rgba(210,225,255,.08) 60%);opacity:0;mix-blend-mode:screen;animation:lightning 9s infinite 1.5s}
-.chuva{overflow:hidden}
-.chuva span{position:absolute;top:0;width:1px;background:linear-gradient(180deg,rgba(236,232,225,0),rgba(236,232,225,.28));animation:rainfall linear infinite}
-.leitura{background:linear-gradient(180deg,rgba(6,6,7,.6) 0%,rgba(6,6,7,0) 18%,rgba(6,6,7,0) 60%,#060607 100%),linear-gradient(90deg,rgba(6,6,7,.9) 0%,rgba(6,6,7,.5) 35%,rgba(6,6,7,0) 55%)}
-.capa-texto{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:140px clamp(20px,4vw,48px) clamp(72px,10vh,120px)}
-.coluna{display:flex;flex-direction:column;gap:32px;max-width:600px}
-.caso{font-size:13px;letter-spacing:.2em;color:#E5383B}
-h1{margin:0;animation:flicker 8.2s infinite 2s}
-h1 img{display:block;width:clamp(300px,35vw,520px);max-width:100%}
-.sub{margin-top:20px;font:400 clamp(12px,1.15vw,16px) "IBM Plex Mono",monospace;letter-spacing:.42em;text-transform:uppercase;color:#E5383B}
-.frase{margin:0;max-width:480px;font-size:clamp(18px,1.5vw,21px);line-height:1.55;text-wrap:pretty}
+/* capa: a mãe só aparece na luz da lanterna (o mouse, ou sozinha no celular) e nos relâmpagos */
+.capa{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;--x:68%;--y:42%;--r:clamp(150px,19vw,280px)}
+.capa picture,.capa picture img{position:absolute;inset:0;width:100%;height:100%}
+/* a mãe está no meio da foto: empurrada para a direita, para não ficar atrás do texto */
+.capa picture img{left:clamp(0px,26vw,480px);object-fit:cover;object-position:40% 30%;filter:contrast(1.15) brightness(1.05);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%);mask-image:linear-gradient(90deg,transparent 0%,#000 28%)}
+.escuro{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(5,5,5,0) 0%,rgba(5,5,5,.25) 45%,rgba(5,5,5,.93) 100%);transition:background .05s}
+.clarao{position:absolute;inset:0;pointer-events:none;background:rgba(220,230,255,.9);mix-blend-mode:overlay;opacity:0}
+.capa.relampago .clarao{animation:relampago 1.1s ease-out}
+.capa.relampago .escuro{animation:revela 1.1s ease-out}
+.chuva{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.chuva span{position:absolute;top:0;width:1px;background:linear-gradient(180deg,rgba(236,232,225,0),rgba(236,232,225,.3));animation:chuva linear infinite}
+.leitura{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.7) 0%,rgba(5,5,5,0) 16%,rgba(5,5,5,0) 55%,var(--preto) 100%),linear-gradient(90deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,.4) 38%,rgba(5,5,5,0) 58%)}
+.capa-texto{position:relative;z-index:2;width:100%;max-width:1360px;margin:0 auto;padding:140px clamp(20px,4vw,48px) clamp(64px,9vh,110px)}
+.coluna{display:flex;flex-direction:column;gap:26px;max-width:620px}
+.caso{font-size:13px;letter-spacing:.2em;color:var(--vermelho);display:flex;align-items:center;gap:10px}
+.caso::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 12px var(--vermelho);animation:rec 1.4s steps(1) infinite}
+h1{margin:0;position:relative;width:clamp(290px,36vw,540px)}
+h1 img{display:block;width:100%}
+h1 .eco{position:absolute;inset:0;opacity:0;pointer-events:none}
+h1 .eco.r{filter:drop-shadow(0 0 0 #f00) hue-rotate(0deg);mix-blend-mode:screen;animation:glitchA 6s infinite 2.5s}
+h1 .eco.c{mix-blend-mode:screen;animation:glitchB 6s infinite 2.5s}
+.frase{margin:0;font:400 clamp(26px,3.1vw,44px)/1.12 "Special Elite",monospace;color:var(--osso);text-shadow:0 2px 18px rgba(0,0,0,.8);min-height:2.3em}
+.frase .cursor{display:inline-block;width:.5em;height:.9em;margin-left:4px;vertical-align:-.08em;background:var(--vermelho);animation:rec 1s steps(1) infinite}
+.apoio{margin:0;max-width:480px;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:#CFC9BF}
 .botoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.botao{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;white-space:nowrap;flex:none;border:0;cursor:pointer;background:#C1121F;color:#fff;font:600 18px Oswald,sans-serif;letter-spacing:.14em;padding:0 36px;transition:background .2s,box-shadow .2s}
-.botao:hover{background:#E5383B}
-.capa .botao.principal:hover{box-shadow:0 0 40px rgba(229,56,59,.4)}
-.botao.principal.secundario,.capa .botao.principal.secundario:hover{background:transparent;border:1px solid rgba(236,232,225,.5);color:#ECE8E1;box-shadow:none}
-.capa .botao.principal.secundario:hover{border-color:#ECE8E1;background:rgba(236,232,225,.08)}
+.botao{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;white-space:nowrap;flex:none;border:0;cursor:pointer;background:var(--sangue);color:#fff;font:600 19px Oswald,sans-serif;letter-spacing:.14em;padding:0 38px;transition:background .2s,box-shadow .2s,transform .2s}
+.botao:hover{background:var(--vermelho);box-shadow:0 0 46px rgba(229,56,59,.5);transform:translateY(-1px)}
+.botao.principal:not(.secundario){animation:pulso 2.6s ease-in-out infinite}
+.botao.secundario,.botao.secundario:hover{background:transparent;border:1px solid rgba(236,232,225,.5);color:var(--osso);box-shadow:none;animation:none}
+.botao.secundario:hover{border-color:var(--osso);background:rgba(236,232,225,.08)}
 .botao.copiar{font-size:17px;letter-spacing:.1em;padding:0 28px}
-.botao.ver{background:transparent;border:1px solid rgba(236,232,225,.5);color:#ECE8E1;font-weight:500;font-size:16px;padding:0 26px}
-.botao.ver:hover{border-color:#ECE8E1;background:rgba(236,232,225,.08)}
+.botao.ver{background:transparent;border:1px solid rgba(236,232,225,.5);color:var(--osso);font-weight:500;font-size:16px;padding:0 26px}
+.botao.ver:hover{border-color:var(--osso);background:rgba(236,232,225,.08);box-shadow:none}
 .botao.ver i{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
-.aviso-botao{font:14px "IBM Plex Mono",monospace;color:#FF5A5F;animation:fadeIn .3s ease}
+.aviso-botao{font:14px "IBM Plex Mono",monospace;color:#FF5A5F;animation:aparece .3s ease}
 .aviso-botao.neutro{color:#C9C3B9}
-.coluna>.aviso-botao{margin-top:-16px}
-.meta{font-size:13px;line-height:1.7;color:#A8A29A}
-.rolar{position:absolute;left:50%;bottom:24px;width:1px;height:44px;background:linear-gradient(#ECE8E1,transparent);animation:nudge 2.4s ease-in-out infinite}
+.coluna>.aviso-botao{margin-top:-12px}
+.meta{font-size:13px;line-height:1.7;color:var(--cinza)}
+.dica-luz{position:absolute;z-index:2;right:clamp(20px,4vw,48px);bottom:28px;font-size:12px;letter-spacing:.2em;color:rgba(236,232,225,.55)}
 
-/* instalar */
+/* faixa que corre */
+.faixa{position:relative;z-index:3;background:var(--sangue);color:#fff;overflow:hidden;transform:rotate(-1.2deg) scale(1.03);margin:-8px 0 0;box-shadow:0 10px 40px rgba(176,13,23,.35)}
+.faixa div{display:flex;width:max-content;animation:corre 28s linear infinite}
+.faixa span{font:600 clamp(18px,2vw,26px)/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:16px 0;white-space:nowrap}
+.faixa span::after{content:"✕";margin:0 28px;opacity:.6;font-size:.7em;vertical-align:.15em}
+
+/* blocos */
 .bloco{padding:clamp(96px,11vw,150px) clamp(20px,4vw,48px)}
-.miolo{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,72px)}
+.miolo{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(44px,6vw,72px)}
 .cabeca{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
-h2{margin:0;font:500 clamp(36px,4.4vw,60px)/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.cabeca p{margin:0;font-size:14px;line-height:1.7;color:#A8A29A}
-ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,4vw,48px)}
-li{display:flex;flex-direction:column;gap:14px;border-top:1px solid #2A2826;padding-top:24px}
-li>span{font-size:14px;color:#E5383B}
-li p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.7}
-li p.nota{font-size:15px;line-height:1.6;color:#A8A29A}
-strong{font-weight:600}
-.linux{display:flex;flex-direction:column;gap:clamp(32px,4vw,48px);border-top:1px solid #2A2826;padding-top:clamp(48px,6vw,72px);scroll-margin-top:96px}
-h3{margin:0;font:500 clamp(28px,3vw,40px)/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
-li{min-width:0}
-pre{margin:0;padding:16px 18px;overflow-x:auto;background:#0E0E10;border:1px solid #1F1D1B;font-size:14px;line-height:1.8;color:#ECE8E1}
-.requisitos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px;background:#0E0E10;border:1px solid #1F1D1B;padding:clamp(24px,3vw,36px)}
-dl{margin:0;display:flex;flex-wrap:wrap;gap:18px 40px}
-dt{font-size:12px;letter-spacing:.12em;color:#8A847B;margin-bottom:6px}
-dd{margin:0;font-size:16px}
-.baixar-de-novo{display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:100%}
+.olho{display:block;font:13px "IBM Plex Mono",monospace;letter-spacing:.22em;color:var(--vermelho);margin-bottom:14px}
+h2{margin:0;font:500 clamp(38px,5vw,68px)/.98 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+h2 em{font-style:normal;color:var(--vermelho)}
+.cabeca p{margin:0;font-size:14px;line-height:1.7;color:var(--cinza);max-width:420px}
+
+/* o caso: ficha de papel com foto presa */
+.caso-bloco{background:radial-gradient(ellipse at 20% 0%,rgba(176,13,23,.12),transparent 55%)}
+.dossie{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.ficha{position:relative;background:var(--papel);color:var(--tinta);padding:clamp(26px,3.4vw,46px);font:400 clamp(15px,1.2vw,17px)/1.75 "Special Elite",monospace;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-.6deg);background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:100% 28px}
+.ficha::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 90% 100%,rgba(90,40,10,.22),transparent 45%),radial-gradient(ellipse at 0% 0%,rgba(90,40,10,.15),transparent 40%)}
+.carimbo{position:absolute;top:22px;right:22px;border:3px solid #9E1B1B;color:#9E1B1B;font:600 clamp(15px,1.6vw,22px)/1 Oswald,sans-serif;letter-spacing:.14em;padding:8px 12px;transform:rotate(9deg);opacity:.82;mix-blend-mode:multiply}
+.ficha dl{margin:0 0 22px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding-right:120px}
+.ficha dt{text-transform:uppercase;letter-spacing:.08em;opacity:.65}
+.ficha dd{margin:0}
+.ficha p{margin:0 0 14px}
+.tarja{background:var(--tinta);color:transparent;padding:0 .2em;border-radius:1px;transition:color .4s,background .4s;cursor:help;-webkit-user-select:none;user-select:none}
+.tarja:hover,.tarja:focus{background:#3a2f28;color:#F2E9D8}
+.assinado{margin-top:22px;font-size:.92em;opacity:.7}
+.lado{display:flex;flex-direction:column;gap:28px}
+.polaroid{background:#EEE8DC;padding:12px 12px 46px;box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(2.4deg);position:relative}
+.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.35) contrast(1.15) sepia(.15)}
+.polaroid span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 17px "Special Elite",monospace;color:#3a2f28}
+.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:28px;margin-left:-45px;background:rgba(236,232,225,.55);transform:rotate(-3deg)}
+.celular{align-self:flex-end;width:min(100%,340px);background:#101012;border:1px solid #2A2826;border-radius:22px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.celular .topo{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #222;font:600 14px Inter,sans-serif}
+.celular .topo b{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#5B2A86,#B00D17);display:flex;align-items:center;justify-content:center;font-size:13px}
+.celular .topo small{display:block;font:400 11px Inter,sans-serif;color:#7DCE82}
+.balao{margin-top:12px;background:#1E1E22;border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;line-height:1.5;max-width:92%}
+.balao time{display:block;text-align:right;font-size:10px;color:#77716A;margin-top:4px}
+.digitando{margin-top:10px;display:flex;gap:4px;padding:10px 12px;background:#1E1E22;border-radius:14px;width:max-content}
+.digitando i{width:6px;height:6px;border-radius:50%;background:#77716A;animation:pula 1.2s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+
+/* como sobreviver */
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,26px)}
+@media (max-width:1060px){.passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}
+.passo{position:relative;overflow:hidden;background:#0C0C0D;border:1px solid #1F1D1B;display:flex;flex-direction:column}
+.passo figure{margin:0;position:relative;aspect-ratio:16/10;overflow:hidden}
+.passo figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.15) brightness(.85);transition:transform .8s ease,filter .4s}
+.passo:hover figure img{transform:scale(1.06);filter:grayscale(0) contrast(1.2) brightness(1)}
+.passo figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0C0C0D 100%)}
+.passo .num{position:absolute;top:10px;left:14px;z-index:1;font:600 52px/1 Oswald,sans-serif;color:rgba(236,232,225,.18)}
+.passo div{padding:4px 22px 26px;display:flex;flex-direction:column;gap:10px}
+.passo h3{margin:0;font:500 24px/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.passo p{margin:0;font-size:15px;line-height:1.65;color:#C9C3B9}
+
+/* por que dá medo */
+.medos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border-top:1px solid #1F1D1B;border-left:1px solid #1F1D1B}
+.medo{padding:clamp(24px,2.6vw,34px);border-right:1px solid #1F1D1B;border-bottom:1px solid #1F1D1B;display:flex;flex-direction:column;gap:10px;transition:background .3s}
+.medo:hover{background:radial-gradient(circle at 30% 0%,rgba(176,13,23,.16),transparent 70%)}
+.medo b{font:13px "IBM Plex Mono",monospace;color:var(--vermelho);letter-spacing:.16em}
+.medo h3{margin:0;font:500 22px/1.15 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.medo p{margin:0;font-size:15px;line-height:1.65;color:#B8B2A8}
+
+/* porta: o susto só vem para quem clica */
+.porta-bloco{padding-top:0}
+.porta{position:relative;display:block;width:100%;max-width:1200px;margin:0 auto;aspect-ratio:21/9;border:1px solid #2A2826;background:#080808;overflow:hidden;cursor:pointer;color:var(--osso);padding:0}
+.porta .fechada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:url(assets/corredor-mae.webp) center/cover;transition:opacity .2s}
+.porta .fechada::before{content:"";position:absolute;inset:0;background:rgba(5,5,5,.78)}
+.porta .fechada *{position:relative}
+.porta strong{font:600 clamp(30px,5vw,64px)/1 Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.porta small{font:13px "IBM Plex Mono",monospace;letter-spacing:.18em;color:var(--cinza)}
+.porta .aberta{position:absolute;inset:0;opacity:0;pointer-events:none}
+.porta .aberta img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:contrast(1.3) brightness(1.15)}
+.porta.abriu .fechada{opacity:0}
+.porta.abriu .aberta{opacity:1;animation:treme .45s linear}
+.porta.abriu .aberta::after{content:"";position:absolute;inset:0;background:#fff;animation:flash .5s ease-out forwards}
 
 /* gameplay */
-.video-bloco{padding-top:0}
-.video-bloco .miolo{gap:32px}
-.tela{position:relative;aspect-ratio:16/9;overflow:hidden;box-shadow:0 0 0 1px #1F1D1B}
+.tela{position:relative;aspect-ratio:16/9;overflow:hidden;box-shadow:0 0 0 1px #1F1D1B,0 30px 90px rgba(0,0,0,.7)}
 .tela img,.tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tela img{filter:contrast(1.1)}
-.vinheta{background:radial-gradient(ellipse at center,rgba(6,6,7,.1) 30%,rgba(6,6,7,.8) 100%)}
-.tocar{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#ECE8E1}
-.tocar:hover{color:#E5383B}
-.tocar span{width:clamp(72px,8vw,100px);height:clamp(72px,8vw,100px);border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(6,6,7,.5)}
+.tela .vinheta{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,5,5,.1) 30%,rgba(5,5,5,.8) 100%)}
+.tocar{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--osso)}
+.tocar:hover{color:var(--vermelho)}
+.tocar span{width:clamp(76px,8vw,104px);height:clamp(76px,8vw,104px);border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(5,5,5,.55);box-shadow:0 0 0 0 rgba(229,56,59,.5);animation:anel 2.4s infinite}
 .tocar i{width:0;height:0;border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
-.em-breve{position:absolute;left:0;right:0;bottom:clamp(14px,3vw,32px);text-align:center;font-size:14px;letter-spacing:.2em;color:#C9C3B9}
+
+/* instalar */
+.instalar{background:linear-gradient(180deg,var(--preto),#0B0708 40%,var(--preto))}
+ol.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,4vw,48px)}
+ol.lista li{display:flex;flex-direction:column;gap:14px;border-top:1px solid #2A2826;padding-top:24px;min-width:0}
+ol.lista li>span{font-size:14px;color:var(--vermelho)}
+ol.lista li p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.7}
+ol.lista li p.nota{font-size:15px;line-height:1.6;color:var(--cinza)}
+strong{font-weight:600}
+.linux{display:flex;flex-direction:column;gap:clamp(32px,4vw,48px);border-top:1px solid #2A2826;padding-top:clamp(48px,6vw,72px);scroll-margin-top:96px}
+.linux h3{margin:0;font:500 clamp(28px,3vw,40px)/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+pre{margin:0;padding:16px 18px;overflow-x:auto;background:#0E0E10;border:1px solid #1F1D1B;font-size:14px;line-height:1.8;color:var(--osso)}
+.requisitos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px;background:#0E0E10;border:1px solid #1F1D1B;padding:clamp(24px,3vw,36px)}
+.requisitos dl{margin:0;display:flex;flex-wrap:wrap;gap:18px 40px}
+.requisitos dt{font-size:12px;letter-spacing:.12em;color:#8A847B;margin-bottom:6px}
+.requisitos dd{margin:0;font-size:16px}
+.baixar-de-novo{display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:100%}
+
+/* perguntas */
+.perguntas{display:flex;flex-direction:column;border-top:1px solid #1F1D1B}
+details{border-bottom:1px solid #1F1D1B}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font:500 clamp(18px,1.6vw,22px)/1.3 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px/1 "IBM Plex Mono",monospace;color:var(--vermelho);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 4px 24px;max-width:760px;font-size:16px;line-height:1.7;color:#C9C3B9}
+
+/* chamada final */
+.fim-bloco{position:relative;overflow:hidden;text-align:center;padding:clamp(110px,14vw,190px) clamp(20px,4vw,48px)}
+.fim-bloco>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:grayscale(.3)}
+.fim-bloco::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,5,5,.35),var(--preto) 75%);z-index:1}
+.fim-bloco .miolo{position:relative;z-index:2;align-items:center;gap:28px}
+.fim-bloco h2{font-size:clamp(44px,7vw,104px)}
+.fim-bloco p{margin:0;font:400 clamp(18px,1.6vw,22px)/1.5 "Special Elite",monospace;color:#CFC9BF}
 
 /* rodapé */
-footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4vw,48px) 44px}
-.pe{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:80px clamp(20px,4vw,48px) 44px}
+.pe{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
 .conteudo{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-start;border:1px solid rgba(229,56,59,.45);padding:clamp(22px,3vw,32px)}
-.rotulo{font:500 14px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E5383B;padding-top:3px}
+.rotulo{font:500 14px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--vermelho);padding-top:3px}
 .conteudo p{margin:0;flex:1;min-width:min(100%,320px);font-size:clamp(16px,1.2vw,18px);line-height:1.7;text-wrap:pretty}
 .assinatura{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
 .grande{display:block;width:clamp(180px,20vw,280px)}
-.assinatura .rotulo{color:#A8A29A;padding:10px 0}
+.assinatura .rotulo{color:var(--cinza);padding:10px 0}
 .fim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid #1F1D1B;padding-top:22px;font-size:13px;line-height:1.6;color:#8A847B}
 
-@media (max-width:599px){
-  /* em tela em pé a mãe fica em cima e o texto embaixo, sem um cobrir o outro */
-  .capa>img{left:0;height:52svh;object-position:51% 50%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
-  .leitura{background:linear-gradient(180deg,rgba(6,6,7,.6) 0%,rgba(6,6,7,0) 15%,rgba(6,6,7,0) 80%,#060607 100%)}
-  .capa-texto{padding-top:44svh;padding-bottom:80px}
-  .coluna{gap:24px}
-  h1 img{width:270px}
+/* aparecer ao rolar */
+.surge{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.surge.visto{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .dossie{grid-template-columns:1fr}
+  .celular{align-self:center}
+  .links .some{display:none}
+}
+@media (max-width:699px){
+  .capa{--r:150px}
+  /* em pé, a foto fica só na parte de cima, para o rosto dela não ficar atrás do texto */
+  .capa picture{bottom:auto;height:60svh}
+  .capa picture img{left:0;object-position:30% 20%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .leitura{background:linear-gradient(180deg,rgba(5,5,5,.6) 0%,rgba(5,5,5,0) 14%,rgba(5,5,5,0) 42%,rgba(5,5,5,.9) 66%,var(--preto) 100%)}
+  .capa-texto{padding-top:46svh;padding-bottom:72px}
+  .coluna{gap:20px}
+  h1{width:250px}
+  .frase{font-size:25px}
   .coluna .botao,.baixar-de-novo,.baixar-de-novo .botao{width:100%}
   .botao.principal{padding:0 20px;font-size:17px}
   .botao.copiar,.baixar-de-novo .botao{white-space:normal;text-align:center;padding:8px 20px}
+  .dica-luz{display:none}
+  .ficha dl{padding-right:0;padding-top:46px}
+  .som span{display:none}
+  .porta{aspect-ratio:4/5}
 }
 
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes flicker{0%,90%,100%{opacity:1}91%{opacity:.35}92%{opacity:1}94%{opacity:.6}95%{opacity:1}}
-@keyframes rainfall{from{transform:translateY(-20vh) rotate(10deg)}to{transform:translateY(120vh) rotate(10deg)}}
-@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
-@keyframes lightning{0%,84%,100%{opacity:0}85%{opacity:.85}86%{opacity:.1}87.5%{opacity:1}89%{opacity:.35}92%{opacity:.6}97%{opacity:0}}
-@keyframes nudge{0%,100%{transform:translateX(-50%) translateY(0);opacity:.4}50%{transform:translateX(-50%) translateY(8px);opacity:1}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes chuva{from{transform:translateY(-20vh) rotate(10deg)}to{transform:translateY(120vh) rotate(10deg)}}
+@keyframes grao{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@keyframes relampago{0%{opacity:0}6%{opacity:1}12%{opacity:.15}20%{opacity:.9}34%{opacity:.25}55%{opacity:.5}100%{opacity:0}}
+@keyframes revela{0%,100%{opacity:1}6%,40%{opacity:0}60%{opacity:.6}}
+@keyframes rec{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(229,56,59,.0)}50%{box-shadow:0 0 34px 4px rgba(229,56,59,.45)}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@keyframes barra{0%,100%{height:3px}50%{height:12px}}
+@keyframes pula{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+@keyframes anel{0%{box-shadow:0 0 0 0 rgba(229,56,59,.5)}80%,100%{box-shadow:0 0 0 22px rgba(229,56,59,0)}}
+@keyframes treme{0%,100%{transform:translate(0,0) scale(1.04)}20%{transform:translate(-12px,6px) scale(1.06)}40%{transform:translate(10px,-8px) scale(1.05)}60%{transform:translate(-8px,-4px) scale(1.06)}80%{transform:translate(6px,8px) scale(1.04)}}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+@keyframes glitchA{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-6px,1px)}94%{opacity:0}96%{opacity:.7;transform:translate(4px,-2px)}97%{opacity:0}}
+@keyframes glitchB{0%,92%,100%{opacity:0;transform:none}93%{opacity:.6;transform:translate(6px,-1px)}95%{opacity:.6;transform:translate(-3px,2px)}96%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
   html{scroll-behavior:auto}
   .chuva{display:none}
-  .rolar{transform:translateX(-50%)}
+  .surge{opacity:1;transform:none}
+  .escuro{background:radial-gradient(ellipse at 65% 40%,rgba(5,5,5,.15) 0%,rgba(5,5,5,.85) 70%)}
 }
 </style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
+<div class="grao" aria-hidden="true"></div>
+<div class="vinheta-tela" aria-hidden="true"></div>
 
 <header>
   <nav aria-label="Principal">
     <a class="marca" href="#topo"><img src="assets/logo.svg" alt="VOID"></a>
     <div class="links">
-      <a href="#gameplay">Gameplay</a>
+      <a class="some" href="#caso">O caso</a>
+      <a class="some" href="#gameplay">Gameplay</a>
+      <button type="button" class="som" aria-pressed="false" title="Chuva e trovão da própria casa"><i><b></b><b></b><b></b></i><span>Ligar o som</span></button>
       <a class="baixar" href="#baixar">Baixar</a>
     </div>
   </nav>
@@ -165,42 +303,135 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
 
 <main>
 <section class="capa" id="topo">
-  <img src="assets/2-mae-na-cadeira.webp" alt="A mãe, de vestido branco rasgado, sentada numa cadeira de balanço numa sala escura.">
-  <img class="clarao" src="assets/2-mae-na-cadeira.webp" alt="" aria-hidden="true">
-  <div class="camada ceu" aria-hidden="true"></div>
-  <div class="camada chuva" aria-hidden="true"></div>
-  <div class="camada leitura" aria-hidden="true"></div>
+  <picture>
+    <source media="(max-width:699px)" srcset="assets/capa-mae-celular.webp">
+    <img src="assets/capa-mae.webp" alt="A mãe possuída, de vestido branco manchado, parada no corredor e iluminada por uma lanterna.">
+  </picture>
+  <div class="escuro" aria-hidden="true"></div>
+  <div class="clarao" aria-hidden="true"></div>
+  <div class="chuva" aria-hidden="true"></div>
+  <div class="leitura" aria-hidden="true"></div>
 
   <div class="capa-texto">
     <div class="coluna">
-      <div class="caso mono">CASO #0137 · 02:47</div>
-      <div>
-        <h1><img src="assets/logo.svg" alt="VOID"></h1>
-        <div class="sub">Soluções Paranormais</div>
-      </div>
-      <p class="frase">Uma menina está escondida numa casa. A mãe dela não é mais a mãe dela.</p>
+      <div class="caso mono">CASO #0137 · 02:47 · GRAVANDO</div>
+      <h1><img src="assets/logo.svg" alt="VOID"><img class="eco r" src="assets/logo.svg" alt="" aria-hidden="true"><img class="eco c" src="assets/logo.svg" alt="" aria-hidden="true"></h1>
+      <p class="frase" data-frases="Ela ainda está na casa.|Ela ouve cada passo seu.|A mãe dela não é mais a mãe dela.">Ela ainda está na casa.</p>
+      <p class="apoio">Entre com até 3 amigos, ache a Bia escondida e termine o ritual antes que a mãe ache vocês.</p>
       <div class="botoes">
-        <a class="botao principal no-pc baixa-win" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR PARA WINDOWS</a>
-        <a class="botao principal secundario no-pc baixa-linux" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/void-linux.sh">BAIXAR PARA LINUX</a>
+        <a class="botao principal no-pc baixa-win" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR GRÁTIS · WINDOWS</a>
+        <a class="botao principal secundario no-pc baixa-linux" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/void-linux.sh">LINUX</a>
         <button type="button" class="botao copiar sem-versao" hidden>COPIAR LINK PARA ABRIR NO PC</button>
         <a class="botao ver" href="#gameplay"><i></i>VER GAMEPLAY</a>
       </div>
       <div class="aviso-botao comecou" role="status" hidden>O download começou. Abra o arquivo para instalar.</div>
-      <div class="aviso-botao comecou-linux" role="status" hidden>O download começou. Os passos para rodar estão <a href="#linux">logo abaixo</a>.</div>
+      <div class="aviso-botao comecou-linux" role="status" hidden>O download começou. Os passos para rodar estão <a href="#linux">mais abaixo</a>.</div>
       <div class="aviso-botao neutro sem-versao motivo" role="status" hidden></div>
-      <div class="meta mono">Grátis · versão de teste · 1 a 4 jogadores pela internet · v0.7.7</div>
+      <div class="meta mono">Grátis · versão de teste · 1 a 4 jogadores pela internet · chat de voz · v0.7.7</div>
     </div>
   </div>
-  <a class="rolar" href="#baixar" aria-label="Rolar para baixo"></a>
+  <div class="dica-luz mono" aria-hidden="true">MEXA O MOUSE · A LANTERNA É SUA</div>
 </section>
 
-<section class="bloco" id="baixar">
+<div class="faixa" aria-hidden="true"><div>
+  <span>Ela te ouve</span><span>Não corra</span><span>Fale baixo</span><span>Esconda-se</span><span>Ache a Bia</span><span>Cinco objetos</span><span>Acenda a vela</span><span>Ninguém sai sozinho</span>
+  <span>Ela te ouve</span><span>Não corra</span><span>Fale baixo</span><span>Esconda-se</span><span>Ache a Bia</span><span>Cinco objetos</span><span>Acenda a vela</span><span>Ninguém sai sozinho</span>
+</div></div>
+
+<section class="bloco caso-bloco" id="caso">
+  <div class="miolo">
+    <div class="cabeca surge">
+      <div><span class="olho">ARQUIVO INTERNO · VOID SOLUÇÕES PARANORMAIS</span><h2>O <em>caso</em> #0137</h2></div>
+      <p>Passe o mouse (ou toque) nas tarjas pretas para ler o que a empresa riscou.</p>
+    </div>
+    <div class="dossie">
+      <article class="ficha surge">
+        <div class="carimbo">URGENTE</div>
+        <dl>
+          <dt>Caso</dt><dd>#0137</dd>
+          <dt>Local</dt><dd>Casa de dois andares, fim da rua, sem vizinhos acordados</dd>
+          <dt>Chamado</dt><dd>02:47</dd>
+          <dt>Situação</dt><dd>Possessão. Uma criança dentro da casa.</dd>
+        </dl>
+        <p>A filha mais velha, Larissa, ligou da rua. A irmã caçula, Bia, de 7 anos, ficou lá dentro, escondida em algum cômodo. A energia caiu logo depois da ligação.</p>
+        <p>A mãe das duas não responde pelo nome. Vizinhos ouviram <span class="tarja" tabindex="0">uma mulher chamando a filha pelo nome a noite toda</span>. Ela segue qualquer barulho até a origem, e <span class="tarja" tabindex="0">a voz que responde não é a da mãe</span>.</p>
+        <p>Para encerrar o caso a equipe precisa reunir cinco objetos da família, montar o pentagrama na sala e <span class="tarja" tabindex="0">segurar a mãe no centro até o fim do exorcismo</span>.</p>
+        <p>Recomendação: entrar em grupo, falar baixo e nunca deixar ninguém para trás.</p>
+        <div class="assinado">— Despacho VOID · equipe de campo acionada</div>
+      </article>
+      <div class="lado">
+        <figure class="polaroid surge" style="margin:0"><img src="assets/corredor-mae.webp" alt="O corredor do andar de cima com a mãe no fundo, no escuro." loading="lazy"><span>andar de cima · 02:51</span></figure>
+        <div class="celular surge" aria-label="Mensagens da Larissa">
+          <div class="topo"><b>L</b><div>Larissa<small>online</small></div></div>
+          <div class="balao">a bia tá lá dentro ainda<time>02:49</time></div>
+          <div class="balao">a mamãe tá ouvindo tudo. não façam barulho<time>02:50</time></div>
+          <div class="balao">minha mãe não é mais minha mãe. por favor tirem a bia de lá<time>02:50</time></div>
+          <div class="digitando" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="sobreviver">
+  <div class="miolo">
+    <div class="cabeca surge">
+      <div><span class="olho">PROTOCOLO DE CAMPO</span><h2>Como <em>sair vivo</em></h2></div>
+      <p>Se ela pegar todo mundo, o caso fica aberto e a Bia continua lá dentro.</p>
+    </div>
+    <ol class="passos">
+      <li class="passo surge"><figure><span class="num">01</span><img src="assets/cozinha.webp" alt="A cozinha da casa, iluminada fraca." loading="lazy"></figure><div><h3>Vasculhe a casa</h3><p>Procure os objetos da família e o que estiver amaldiçoado. Fósforos ficam no carro.</p></div></li>
+      <li class="passo surge"><figure><span class="num">02</span><img src="assets/3-corredor.webp" alt="Um corredor escuro da casa." loading="lazy"></figure><div><h3>Quando ela gritar, suma</h3><p>Ela caça pelo som. Entre num armário, debaixo da cama, ou corra para longe e prenda o fôlego.</p></div></li>
+      <li class="passo surge"><figure><span class="num">03</span><img src="assets/pentagrama.webp" alt="A mãe presa no centro do pentagrama na sala." loading="lazy"></figure><div><h3>Feche o pentagrama</h3><p>Ponha cada objeto na sua ponta, derrube a mãe e carregue ela até o centro com o crucifixo queimando.</p></div></li>
+      <li class="passo surge"><figure><span class="num">04</span><img src="assets/exorcismo.webp" alt="A mãe no centro do pentagrama, com a vela acesa numa das pontas." loading="lazy"></figure><div><h3>Aguente o exorcismo</h3><p>Acenda a vela, olhe para ela e faça as tarefas. Se ela arremessar um objeto, ponha de volta.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bloco" id="medo" style="padding-top:0">
+  <div class="miolo">
+    <div class="cabeca surge">
+      <div><span class="olho">POR QUE NINGUÉM DORME DEPOIS</span><h2>O que te <em>espera</em></h2></div>
+    </div>
+    <div class="medos surge">
+      <div class="medo"><b>01</b><h3>Ela escuta</h3><p>Passo correndo, porta batendo, objeto caindo, sua voz no microfone. Tudo chama a mãe.</p></div>
+      <div class="medo"><b>02</b><h3>Voz por proximidade</h3><p>Só quem está perto te ouve. Gritar por ajuda no corredor tem preço.</p></div>
+      <div class="medo"><b>03</b><h3>Caído não é morto</h3><p>Seus amigos podem te levantar. Se ninguém vier, você vira fantasma e só consegue sussurrar no ouvido de um amigo.</p></div>
+      <div class="medo"><b>04</b><h3>A casa reage</h3><p>Luzes apagam, o gerador cai, objetos voam. O escuro é o terreno dela.</p></div>
+      <div class="medo"><b>05</b><h3>Um ritual de verdade</h3><p>Vela, crucifixo, água benta, terço e a foto da família. Faltou um, nada acontece.</p></div>
+      <div class="medo"><b>06</b><h3>Três dificuldades</h3><p>No Fácil um aviso te diz quando ela está caçando você. No Normal e no Difícil, só o seu ouvido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco porta-bloco" aria-label="Susto opcional">
+  <button type="button" class="porta surge" aria-label="Abrir a porta: mostra uma imagem de susto">
+    <span class="fechada"><strong>Não abra</strong><small>CLIQUE SE TIVER CORAGEM · TEM SUSTO</small></span>
+    <span class="aberta" aria-hidden="true"><img src="assets/susto.webp" alt="" loading="lazy"></span>
+  </button>
+</section>
+
+<section class="bloco" id="gameplay" style="padding-top:0">
+  <div class="miolo">
+    <div class="cabeca surge">
+      <div><span class="olho">GRAVAÇÃO DE CAMPO</span><h2>Gameplay</h2></div>
+      <p>Um minuto de partida, sem cortes.</p>
+    </div>
+    <!-- trecho de 1 min (6:30 a 7:30 da gravação de 12/12), 1280x720, 6 MB; só baixa quando clicam em tocar -->
+    <div class="tela surge" data-video="assets/gameplay.mp4">
+      <img src="assets/gameplay-capa.jpg" alt="Dois jogadores no escuro: um deles ilumina o outro com a lanterna." loading="lazy">
+      <div class="vinheta"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco instalar" id="baixar">
   <div class="miolo">
     <div class="cabeca">
-      <h2>Instale em 3 passos</h2>
+      <div><span class="olho">GRÁTIS · SEM CADASTRO</span><h2>Instale em <em>3 passos</em></h2></div>
       <p class="mono">Não precisa de senha de administrador.<br>Nunca desligue o antivírus.</p>
     </div>
-    <ol>
+    <ol class="lista">
       <li>
         <span class="mono">01</span>
         <p>Baixe e abra o <span class="mono">VOID-Launcher.exe</span>.</p>
@@ -235,7 +466,7 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
         <h3>No Linux</h3>
         <p class="mono">Sem launcher: um script instala e atualiza, baixando só o que mudou.<br>Ainda não conferido num PC com Linux.</p>
       </div>
-      <ol>
+      <ol class="lista">
         <li>
           <span class="mono">01</span>
           <p>Baixe o <span class="mono">void-linux.sh</span>.</p>
@@ -268,14 +499,32 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
   </div>
 </section>
 
-<section class="bloco video-bloco" id="gameplay">
+<section class="bloco" id="perguntas">
   <div class="miolo">
-    <h2>Gameplay</h2>
-    <!-- trecho de 1 min (6:30 a 7:30 da gravação de 12/12), 1280x720, 6 MB; só baixa quando clicam em tocar -->
-    <div class="tela" data-video="assets/gameplay.mp4">
-      <img src="assets/gameplay-capa.jpg" alt="Dois jogadores no escuro: um deles ilumina o outro com a lanterna." loading="lazy">
-      <div class="camada vinheta"></div>
-      <div class="em-breve mono">VÍDEO EM BREVE</div>
+    <div class="cabeca surge"><div><span class="olho">ANTES DE ENTRAR</span><h2>Perguntas</h2></div></div>
+    <div class="perguntas surge">
+      <details><summary>É grátis mesmo?</summary><p>Sim. É uma versão de teste: sem cadastro, sem anúncio e sem compra dentro do jogo.</p></details>
+      <details><summary>Dá para jogar sozinho?</summary><p>Dá, mas é bem mais difícil. O jogo foi feito para 1 a 4 jogadores, cada um no seu PC, pela internet.</p></details>
+      <details><summary>Como chamo meus amigos?</summary><p>Um cria a sala e passa o código de 6 letras e números. Os outros colam o código em “Entrar” e pronto. Todos precisam da mesma versão.</p></details>
+      <details><summary>Como atualizo?</summary><p>No Windows, o launcher baixa as atualizações sozinho. No Linux, rode o script de novo: ele baixa só o que mudou.</p></details>
+      <details><summary>Tem chat de voz?</summary><p>Tem, por proximidade: só quem está perto ouve. O microfone começa em apertar para falar (tecla B) e dá para mudar nas opções. A voz só passa entre quem está na sala e o jogo não grava nada.</p></details>
+      <details><summary>Roda no meu PC?</summary><p>Windows 10 ou 11 de 64 bits, com internet. Placa de vídeo dedicada é recomendada. Há opções de qualidade para PCs mais fracos.</p></details>
+      <details><summary>Por que o Windows dá um aviso?</summary><p>Porque o jogo ainda não tem assinatura digital, que é paga. Clique em “Mais informações” e “Executar assim mesmo”. Nunca desligue o antivírus.</p></details>
+      <details><summary>Tem para celular ou Mac?</summary><p>Ainda não. Por enquanto só Windows e Linux.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fim-bloco">
+  <!-- 8 s da gravação de 12/12, sem som e sem a interface; 340 KB -->
+  <video autoplay muted loop playsinline preload="none" poster="assets/teaser-poster.webp" aria-hidden="true"><source src="assets/teaser.webm" type="video/webm"><source src="assets/teaser.mp4" type="video/mp4"></video>
+  <div class="miolo">
+    <h2>A Bia ainda <em>está lá</em></h2>
+    <p>Junte a equipe. A casa está esperando.</p>
+    <div class="botoes" style="justify-content:center">
+      <a class="botao principal no-pc baixa-win" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/VOID-Launcher.exe">BAIXAR GRÁTIS · WINDOWS</a>
+      <a class="botao principal secundario no-pc baixa-linux" href="https://github.com/ericxluzz/void-downloads/releases/download/instalador/void-linux.sh">LINUX</a>
+      <button type="button" class="botao copiar sem-versao" hidden>COPIAR LINK PARA ABRIR NO PC</button>
     </div>
   </div>
 </section>
@@ -292,7 +541,7 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
       <span class="rotulo">Discord em breve</span>
     </div>
     <div class="fim mono">
-      <span>Esta página não pede cadastro nem coleta dados.</span>
+      <span>Esta página não pede cadastro nem coleta dados. Os sons são da própria casa do jogo.</span>
       <span>v0.7.7 · 2026</span>
     </div>
   </div>
@@ -300,6 +549,7 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
 
 <script>
 (function () {
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var topo = document.querySelector('header');
   function rolou() { topo.classList.toggle('rolou', scrollY > 40); }
   addEventListener('scroll', rolou, { passive: true });
@@ -307,12 +557,82 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
 
   // chuva
   var chuva = document.querySelector('.chuva');
-  for (var i = 0; i < 90; i++) {
+  for (var i = 0; i < 90 && !calmo; i++) {
     var gota = document.createElement('span');
     gota.style.cssText = 'left:' + (Math.random() * 110 - 5) + '%;height:' + (40 + Math.random() * 50) + 'px;opacity:' + (0.25 + Math.random() * 0.5) +
       ';animation-duration:' + (0.5 + Math.random() * 0.45) + 's;animation-delay:' + (-Math.random() * 2) + 's';
     chuva.appendChild(gota);
   }
+
+  // lanterna: segue o mouse; sem mouse, balança sozinha procurando
+  var capa = document.querySelector('.capa');
+  var alvoX = 68, alvoY = 42, x = 68, y = 42, mouse = false, t0 = performance.now();
+  capa.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var r = capa.getBoundingClientRect();
+    alvoX = (e.clientX - r.left) / r.width * 100; alvoY = (e.clientY - r.top) / r.height * 100; mouse = true;
+  });
+  capa.addEventListener('pointerleave', function () { mouse = false; });
+  function anda(t) {
+    if (!mouse) {
+      var s = (t - t0) / 1000, cel = innerWidth < 700;
+      alvoX = (cel ? 52 : 72) + Math.sin(s * 0.55) * (cel ? 18 : 12) + Math.sin(s * 1.7) * 3;
+      alvoY = (cel ? 22 : 38) + Math.sin(s * 0.8 + 1) * (cel ? 6 : 10);
+    }
+    x += (alvoX - x) * 0.12; y += (alvoY - y) * 0.12;
+    capa.style.setProperty('--x', x.toFixed(2) + '%'); capa.style.setProperty('--y', y.toFixed(2) + '%');
+    requestAnimationFrame(anda);
+  }
+  if (!calmo) requestAnimationFrame(anda);
+
+  // som (só toca se a pessoa ligar): chuva e tensão em loop, trovão junto do relâmpago
+  var botaoSom = document.querySelector('.som'), somLigado = false, faixas = null;
+  function audio(src, vol, loop) { var a = new Audio(src); a.volume = vol; a.loop = loop; a.preload = 'none'; return a; }
+  botaoSom.addEventListener('click', function () {
+    if (!faixas) faixas = { chuva: audio('assets/chuva.mp3', 0.5, true), tensao: audio('assets/tensao.mp3', 0.32, true), trovao: audio('assets/trovao.mp3', 0.7, false) };
+    somLigado = !somLigado;
+    botaoSom.classList.toggle('ligado', somLigado);
+    botaoSom.setAttribute('aria-pressed', somLigado);
+    botaoSom.querySelector('span').textContent = somLigado ? 'Desligar o som' : 'Ligar o som';
+    ['chuva', 'tensao'].forEach(function (k) { if (somLigado) faixas[k].play().catch(function () {}); else faixas[k].pause(); });
+    if (somLigado) relampago();
+  });
+
+  // relâmpago: clareia a casa inteira por um instante
+  function relampago() {
+    if (calmo) return;
+    capa.classList.remove('relampago'); void capa.offsetWidth; capa.classList.add('relampago');
+    if (somLigado && faixas) setTimeout(function () { faixas.trovao.currentTime = 0; faixas.trovao.play().catch(function () {}); }, 350);
+  }
+  (function proximo() { setTimeout(function () { relampago(); proximo(); }, 7000 + Math.random() * 7000); })();
+  setTimeout(relampago, 1800);
+
+  // frase da capa, batida à máquina
+  var frase = document.querySelector('.frase'), frases = frase.getAttribute('data-frases').split('|'), n = 0;
+  function bate(txt, k) {
+    frase.innerHTML = txt.slice(0, k).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '<span class="cursor"></span>';
+    if (k < txt.length) setTimeout(function () { bate(txt, k + 1); }, 55 + Math.random() * 70);
+    else setTimeout(function () { n = (n + 1) % frases.length; bate(frases[n], 0); }, 3800);
+  }
+  if (!calmo) setTimeout(function () { bate(frases[0], 0); }, 600);
+
+  // aparecer ao rolar
+  var vistos = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); vistos.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.surge').forEach(function (e) { vistos.observe(e); });
+
+  // tarjas: no celular, tocar revela
+  document.querySelectorAll('.tarja').forEach(function (t) { t.addEventListener('click', function () { t.style.color = '#F2E9D8'; t.style.background = '#3a2f28'; }); });
+
+  // porta do susto
+  var porta = document.querySelector('.porta');
+  porta.addEventListener('click', function () {
+    if (porta.classList.contains('abriu')) { porta.classList.remove('abriu'); return; }
+    porta.classList.add('abriu');
+    if (somLigado && faixas) { faixas.trovao.currentTime = 0; faixas.trovao.play().catch(function () {}); }
+    if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+  });
 
   // quem está visitando
   var ua = navigator.userAgent;
@@ -329,9 +649,9 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
     ver('.so-linux', lin);
     ver('.no-pc', win || lin);
     ver('.sem-versao', !win && !lin);
-    // os dois ficam sempre na capa; o do sistema de quem visita fica em vermelho
-    document.querySelectorAll('.capa a.baixa-win').forEach(function (e) { e.classList.toggle('secundario', lin); });
-    document.querySelectorAll('.capa a.baixa-linux').forEach(function (e) { e.classList.toggle('secundario', !lin); });
+    // os dois ficam nos botões grandes; o do sistema de quem visita fica em vermelho
+    document.querySelectorAll('.botoes a.baixa-win').forEach(function (e) { e.classList.toggle('secundario', lin); e.textContent = lin ? 'WINDOWS' : 'BAIXAR GRÁTIS · WINDOWS'; });
+    document.querySelectorAll('.botoes a.baixa-linux').forEach(function (e) { e.classList.toggle('secundario', !lin); e.textContent = lin ? 'BAIXAR GRÁTIS · LINUX' : 'LINUX'; });
     document.querySelectorAll('.motivo').forEach(function (e) { e.textContent = d === 'celular' ? 'O VOID roda no computador, com Windows ou Linux.' : 'Por enquanto, só para Windows e Linux.'; });
   }
   addEventListener('resize', mostrar);
@@ -360,17 +680,17 @@ footer{background:#0A0A0B;border-top:1px solid #1F1D1B;padding:96px clamp(20px,4
     });
   });
 
-  // vídeo: só ganha botão de tocar quando existir
+  // vídeo: só baixa quando clicam em tocar
   var tela = document.querySelector('.tela');
   var video = tela.getAttribute('data-video');
   if (video) {
-    tela.querySelector('.em-breve').remove();
     var tocar = document.createElement('button');
     tocar.type = 'button';
     tocar.className = 'tocar';
     tocar.setAttribute('aria-label', 'Tocar o vídeo de gameplay');
     tocar.innerHTML = '<span><i></i></span>';
     tocar.addEventListener('click', function () {
+      if (faixas) { faixas.chuva.pause(); faixas.tensao.pause(); }
       var v = document.createElement('video');
       v.src = video; v.controls = true; v.autoplay = true; v.playsInline = true;
       tela.replaceChildren(v);
